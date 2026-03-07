@@ -138,3 +138,8 @@ Push to `main` to trigger deployment.
 - Validation is enforced with Zod for assessment creation.
 - Errors return structured JSON payloads from API handlers.
 - Revision/audit tables are written during assessment creation and are ready for extension during update/approval flows.
+
+
+### Troubleshooting stale Hostinger builds
+
+If Hostinger build logs still show old instructions such as `RUN npm install` at `Dockerfile:6`, trigger a fresh redeploy after pulling latest `main` and ensure the compose build section points at `docker/Dockerfile`.
