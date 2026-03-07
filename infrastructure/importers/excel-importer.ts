@@ -2,7 +2,7 @@ import ExcelJS from "exceljs";
 
 export async function parseAssessmentWorkbook(buffer: ArrayBuffer) {
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(Buffer.from(buffer) as any);
+  await workbook.xlsx.load(Buffer.from(buffer));
   const ws = workbook.getWorksheet("Assessment");
   if (!ws) throw new Error("Assessment worksheet missing");
 
