@@ -111,15 +111,6 @@ docker compose -f docker/docker-compose.yml up -d --build
 
 ## Hostinger VPS deployment
 
-### Hostinger build notes
-
-- Docker Compose file omits the deprecated `version` field to avoid warnings in newer Compose runtimes.
-- The Docker image runs a multi-stage build (`npm ci` + `prisma generate` + `next build`) for reproducible production builds.
-- Ensure runtime env vars are configured in Hostinger: `DATABASE_URL`, `NEXTAUTH_URL`, and `NEXTAUTH_SECRET`.
-
----
-
-
 Workflow file: `.github/workflows/deploy-hostinger.yml`
 
 Set repository secrets:
@@ -138,8 +129,3 @@ Push to `main` to trigger deployment.
 - Validation is enforced with Zod for assessment creation.
 - Errors return structured JSON payloads from API handlers.
 - Revision/audit tables are written during assessment creation and are ready for extension during update/approval flows.
-
-
-### Troubleshooting stale Hostinger builds
-
-If Hostinger build logs still show old instructions such as `RUN npm install` at `Dockerfile:6`, trigger a fresh redeploy after pulling latest `main` and ensure the compose build section points at the repository root Dockerfile (`dockerfile: Dockerfile` with `context: ..`).

@@ -7,10 +7,6 @@ declare module "next-auth" {
       role: string;
     };
   }
-
-  interface User {
-    role?: string;
-  }
 }
 
 declare module "next-auth/jwt" {
