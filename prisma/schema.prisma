@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  ASSESSOR
+  VIEWER
+}
+
+enum AssessmentStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id            String            @id @default(cuid())
+  email         String            @unique
+  name          String
+  passwordHash  String
+  role          Role              @default(ASSESSOR)
+  assessments   RiskAssessment[]  @relation("Assessor")
+  revisions     AssessmentRevision[]
+  audits        AuditLog[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model Department {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  name        String
+  assessments RiskAssessment[]
+}
+
+model Hazard {
+  id          String         @id @default(cuid())
+  code        String         @unique
+  name        String
+  description String
+  lineItems   RiskLineItem[]
+}
+
+model ControlMeasure {
+  id          String         @id @default(cuid())
+  code        String         @unique
+  name        String
+  category    String
+  lineItems   RiskLineItem[]
+}
+
+model RiskMatrixSetting {
+  id            String   @id @default(cuid())
+  scoreMin      Int
+  scoreMax      Int
+  ratingLabel   String
+  ratingColor   String
+  actionGuidance String
+}
+
+model RiskAssessment {
+  id            String                @id @default(cuid())
+  title         String
+  location      String
+  status        AssessmentStatus      @default(DRAFT)
+  departmentId  String
+  department    Department            @relation(fields: [departmentId], references: [id])
+  assessorId    String
+  assessor      User                  @relation("Assessor", fields: [assessorId], references: [id])
+  revision      Int                   @default(1)
+  lineItems     RiskLineItem[]
+  revisions     AssessmentRevision[]
+  audits        AuditLog[]
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+}
+
+model RiskLineItem {
+  id                String          @id @default(cuid())
+  assessmentId      String
+  assessment        RiskAssessment  @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  hazardId          String
+  hazard            Hazard          @relation(fields: [hazardId], references: [id])
+  controlId         String
+  control           ControlMeasure  @relation(fields: [controlId], references: [id])
+  likelihood        Int
+  severity          Int
+  residualLikelihood Int
+  residualSeverity  Int
+  score             Int
+  rating            String
+  notes             String
+}
+
+model AssessmentRevision {
+  id            String          @id @default(cuid())
+  assessmentId  String
+  assessment    RiskAssessment  @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  revision      Int
+  snapshot      Json
+  changedById   String
+  changedBy     User            @relation(fields: [changedById], references: [id])
+  changedAt     DateTime        @default(now())
+}
+
+model AuditLog {
+  id            String          @id @default(cuid())
+  entityType    String
+  entityId      String
+  action        String
+  payload       Json
+  performedById String
+  performedBy   User            @relation(fields: [performedById], references: [id])
+  assessmentId  String?
+  assessment    RiskAssessment? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+  createdAt     DateTime        @default(now())
+}
