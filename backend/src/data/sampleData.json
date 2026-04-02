@@ -1,0 +1,49 @@
+{
+  "activities": [
+    {
+      "id": "act-001",
+      "name": "Working at Height",
+      "subActivities": [
+        { "id": "sub-001", "name": "Ladder Access" },
+        { "id": "sub-002", "name": "Roof Inspection" }
+      ]
+    },
+    {
+      "id": "act-002",
+      "name": "Welding",
+      "subActivities": [
+        { "id": "sub-003", "name": "Arc Welding" },
+        { "id": "sub-004", "name": "Grinding Preparation" }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "haz-001",
+      "title": "Fall from height",
+      "description": "Worker may fall while climbing or working on elevated surface.",
+      "consequences": "Major injury or fatality",
+      "existingControls": "Use inspected ladders; 3-point contact; trained personnel only"
+    },
+    {
+      "id": "haz-002",
+      "title": "Dropped objects",
+      "description": "Tools/material can fall onto people below.",
+      "consequences": "Head injury, fractures",
+      "existingControls": "Barricade below work area; tool lanyards; hard hats"
+    },
+    {
+      "id": "haz-003",
+      "title": "Fire / sparks",
+      "description": "Hot work sparks can ignite combustibles.",
+      "consequences": "Burns, property damage",
+      "existingControls": "Hot work permit; fire watch; extinguisher nearby"
+    }
+  ],
+  "activityHazardMappings": [
+    { "activityId": "act-001", "subActivityId": "sub-001", "hazardIds": ["haz-001", "haz-002"] },
+    { "activityId": "act-001", "subActivityId": "sub-002", "hazardIds": ["haz-001", "haz-002"] },
+    { "activityId": "act-002", "subActivityId": "sub-003", "hazardIds": ["haz-003"] },
+    { "activityId": "act-002", "subActivityId": "sub-004", "hazardIds": ["haz-002", "haz-003"] }
+  ]
+}
